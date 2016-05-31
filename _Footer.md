@@ -1,1 +1,1 @@
-&copy; Glen &lt;glumu@126.com&rt;
+&copy; Glen &lt;glumu@126.com&gt;
