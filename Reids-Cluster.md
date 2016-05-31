@@ -29,3 +29,8 @@ Node C包含桶的编号可以为: 11001 到 16384.
 
 ### 安装编译环境
 > $yum install gcc gcc-c++ gcc-g77 flex bison autoconf automake bzip2-devel zlib-devel ncurses-devel libjpeg-devel libpng-devel libtiff-devel freetype-devel pam-devel openssl-devel libxml2-devel gettext-devel pcre-devel tcl -y
+
+### 安装高版本ruby (yum安装的版本过低)
+卸载老版本:
+> $yum erase ruby ruby-libs ruby-mode ruby-rdoc ruby-irb ruby-ri ruby-docs
+
