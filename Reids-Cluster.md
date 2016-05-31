@@ -5,7 +5,7 @@
 每个节点都和其他所有节点连接，这些连接保持活跃
 使用gossip协议传播信息以及发现新节点
 node不作为client请求的代理，client根据node返回的错误信息重定向请求
-![架构图](http://doc.ithao123.cn/uploads/u/02/89/028924d0bb207aa3260b5b56db388698.jpg)
+![架构图](http://dl2.iteye.com/upload/attachment/0110/7304/84f36140-745c-3b23-8a2b-ec1d68ea810f.jpg)
 
 ### 数据分布：预分桶
 
