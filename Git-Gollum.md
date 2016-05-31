@@ -4,4 +4,4 @@
 好了，既然决定了记录点什么，那就开个时髦的个人wiki入手吧，想过用sae，但太弱，云主机又太花钱，最终选择在github上搭建自己的wiki。
 
 ## 在Github上创建一个wiki仓库
-`git clone https://github.com/glumu/wiki.wiki.git`
+`$git clone https://github.com/glumu/wiki.wiki.git`
