@@ -20,4 +20,4 @@
 在浏览器中输入地址127.0.0.1:4567(默认)就可以开始编写wiki了，
 编写完后发布到github的仓库wiki上。
 
-[Markdown语法说明](http://www.appinn.com/markdown/){:target="_blank"}
+[Markdown语法说明](http://www.appinn.com/markdown/)
