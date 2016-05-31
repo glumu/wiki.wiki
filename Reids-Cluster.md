@@ -32,13 +32,14 @@ Node C包含桶的编号可以为: 11001 到 16384.
 
 ### 安装高版本ruby (yum安装的版本过低)
 卸载老版本:
-> $yum erase ruby ruby-libs ruby-mode ruby-rdoc ruby-irb ruby-ri ruby-docs
->
-> $wget http://cache.ruby-lang.org/pub/ruby/2.1/ruby-2.1.1.tar.gz
->
-> $tar -zxvf ...
->
-> $./configure
->
-> $make && make install
+
+`$yum erase ruby ruby-libs ruby-mode ruby-rdoc ruby-irb ruby-ri ruby-docs
+
+$wget http://cache.ruby-lang.org/pub/ruby/2.1/ruby-2.1.1.tar.gz
+
+$tar -zxvf ...
+
+$./configure
+
+$make && make install`
 
