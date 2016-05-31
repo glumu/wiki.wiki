@@ -8,8 +8,8 @@
 `$git clone https://github.com/glumu/wiki.wiki.git`
 
 ### 2. 安装Gollum
-[gollum](https://github.com/gollum/gollum)是github使用的一个基于markdown的wiki系统的本地化工具，简单易用。
-需要[ruby>=1.9.2](http://cache.ruby-lang.org/pub/ruby/2.1/ruby-2.1.1.tar.gz) [rubygems](http://production.cf.rubygems.org/rubygems/rubygems-2.2.2.tgz)
+[gollum](https://github.com/gollum/gollum) 是github使用的一个基于markdown的wiki系统的本地化工具，简单易用。
+需要 [ruby1.9.2+](http://cache.ruby-lang.org/pub/ruby/2.1/ruby-2.1.1.tar.gz) [rubygems](http://production.cf.rubygems.org/rubygems/rubygems-2.2.2.tgz)
 > 
 `gem install gollum redcarpet`
 
