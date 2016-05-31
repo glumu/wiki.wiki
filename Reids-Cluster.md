@@ -38,7 +38,7 @@ Node C包含桶的编号可以为: 11001 到 16384.
 >
 > $tar -zxvf ...
 >
-> ./configure
+> $./configure
 >
-> make && make install
+> $make && make install
 
