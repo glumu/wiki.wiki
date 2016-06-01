@@ -1,1 +1,1 @@
-[[Git Gollum]]
+[[Git+Gollum个人Wiki|Git Gollum]]
