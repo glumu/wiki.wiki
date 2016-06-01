@@ -60,7 +60,7 @@ Node C包含桶的编号可以为: 11001 到 16384.
 utils目录下有命令脚本的样例参考。
 
 ### 配置
-* 创建用户和目录
+创建用户和目录:
 
     $adduser -M -U redis
     $mkdir /var/lib/redis
@@ -68,7 +68,7 @@ utils目录下有命令脚本的样例参考。
     $chown redis:redis /var/lib/redis
     $chown redis:redis /etc/redis
 
-* 修改系统配置
+修改系统配置:
 
     $echo 1 > /proc/sys/vm/overcommit_memory
     $vi /etc/sysctl.conf
