@@ -57,5 +57,26 @@ Node C包含桶的编号可以为: 11001 到 16384.
     $cp redis-cli /usr/sbin/
     $cp redis-trib.rb /usr/sbin/
 
+utils目录下有命令脚本的样例参考。
 
+### 配置
+* 创建用户和目录
+>
+    $adduser -M -U redis
+    $mkdir /var/lib/redis
+    $mkdir /etc/redis
+    $chown redis:redis /var/lib/redis
+    $chown redis:redis /etc/redis
+
+* 修改系统配置
+>
+    $echo 1 > /proc/sys/vm/overcommit_memory
+    $vi /etc/sysctl.conf
+    添加vm.overcommit_memory=1
+
+    $echo 511 > /proc/sys/net/core/somaxconn
+
+    $echo never > /sys/kernel/mm/transparent_hugepage/enabled
+    $vi /etc/rc.local
+    添加echo never > /sys/kernel/mm/transparent_hugepage/enabled
 
