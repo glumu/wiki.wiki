@@ -83,6 +83,7 @@ utils目录下有命令脚本的样例参考。
     编辑redis配置文件7000~7005
     $vi /etc/redis/7000.conf
 
+7000.conf(其它配置一致，port7000~7005)
 >
     $bind 127.0.0.1
     $port 7000
