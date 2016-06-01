@@ -106,151 +106,48 @@ $vi /etc/redis/7000.conf
     $repl-disable-tcp-nodelay yes
 
 启动文件/etc/init.d/redis-cluster
+
 >
 ```
 #!/bin/bash
-
-# Source function library.
-. /etc/rc.d/init.d/functions
-
-# Settings
-PORT=7000
-TIMEOUT=2000
-NODES=6
-REPLICAS=1
-
-# You may want to put the above config parameters into config.sh in order to
-# override the defaults without modifying this script.
-
-if [ -a config.sh ]
-then
-    source "config.sh"
-fi
-
-# Computed vars
-ENDPORT=$((PORT+NODES))
-
-if [ "$1" == "start" ]
-then
-    while [ $((PORT < ENDPORT)) != "0" ]; do
-        #PORT=$((PORT+1))
-        echo "Starting $PORT"
-        daemon --user redis "/usr/sbin/redis-server /etc/redis/${PORT}.conf"
-        PORT=$((PORT+1))
-    done
-    exit 0
-fi
-
-if [ "$1" == "create" ]
-then
-    HOSTS=""
-    while [ $((PORT < ENDPORT)) != "0" ]; do
-        #PORT=$((PORT+1))
-        HOSTS="$HOSTS 127.0.0.1:$PORT"
-        PORT=$((PORT+1))
-    done
-    /usr/sbin/redis-trib.rb create --replicas $REPLICAS $HOSTS
-    exit 0
-fi
-
-if [ "$1" == "stop" ]
-then
-    while [ $((PORT < ENDPORT)) != "0" ]; do
-        #PORT=$((PORT+1))
-        echo "Stopping $PORT"
-        /usr/sbin/redis-cli -p $PORT shutdown nosave
-        PORT=$((PORT+1))
-    done
-    exit 0
-fi
-
-if [ "$1" == "watch" ]
-then
-    while [ 1 ]; do
-        clear
-        date
-        PORTTMP=$PORT
-        while [ $((PORTTMP < ENDPORT)) != "0" ]; do
-            /usr/sbin/redis-cli -p $PORTTMP cluster nodes | head -30
-            PORTTMP=$((PORTTMP+1))
-        done
-        sleep 2
-    done
-    exit 0
-fi
-
-if [ "$1" == "tail" ]
-then
-    INSTANCE=$2
-    PORT=$((PORT+INSTANCE))
-    tail -f /var/log/redis/${PORT}.log
-    exit 0
-fi
-
-if [ "$1" == "call" ]
-then
-    while [ $((PORT < ENDPORT)) != "0" ]; do
-        #PORT=$((PORT+1))
-        /usr/sbin/redis-cli -p $PORT $2 $3 $4 $5 $6 $7 $8 $9
-        PORT=$((PORT+1))
-    done
-    exit 0
-fi
-
-if [ "$1" == "clean" ]
-then
-    while [ $((PORT < ENDPORT)) != "0" ]; do
-        rm -rf /var/log/redis/${PORT}.log
-        rm -rf /var/lib/redis/${PORT}/*
-        PORT=$((PORT+1))
-    done
-    exit 0
-fi
-
-echo "Usage: $0 [start|create|stop|watch|tail|clean]"
-echo "start       -- Launch Redis Cluster instances."
-echo "create      -- Create a cluster using redis-trib create."
-echo "stop        -- Stop Redis Cluster instances."
-echo "watch       -- Show CLUSTER NODES output (first 30 lines) of first node."
-echo "tail <id>   -- Run tail -f of instance at base port + ID."
-echo "clean       -- Remove all instances data, logs, configs."
 ```
 
 ### 一些简单的命令
+
 1. 检查状态  
 
-```
-$redis-trib.rb check 127.0.0.1:7000
-```
+    ```
+    $redis-trib.rb check 127.0.0.1:7000
+    ```
 
 2. 添加master节点
 
-```
-$redis-trib.rb add-node 127.0.0.1:7006
-```
+    ```
+    $redis-trib.rb add-node 127.0.0.1:7006
+    ```
 
-_node:新节点没有包含任何数据， 因为它没有包含任何slot。新加入的加点是一个主节点， 当集群需要将某个从节点升级为新的主节点时， 这个新节点不会被选中_
+    _node:新节点没有包含任何数据， 因为它没有包含任何slot。新加入的加点是一个主节点， 当集群需要将某个从节点升级为新的主节点时， 这个新节点不会被选中_
 
-为新节点分配slot
+    为新节点分配slot
 
-```
-$redis-trib.rb reshard 127.0.0.1:7006
-```
+    ```
+    $redis-trib.rb reshard 127.0.0.1:7006
+    ```
 
 3. 添加slave节点
-步骤同上
+    步骤同上
 
-redis-cli连接上新节点shell，输入命令：cluster replicate 对应master的mode-id
+    redis-cli连接上新节点shell，输入命令：cluster replicate 对应master的mode-id
 
-```
->cluster replicate 2b9ebcbd627ff0fd7a7bbcc5332fb09e72788835
-```
+    ```
+    >cluster replicate 2b9ebcbd627ff0fd7a7bbcc5332fb09e72788835
+    ```
 
 
 4. 删除slave节点
 
-```
-$redis-trib.rb del-node ip:port '<node-id>'
+    ```
+    $redis-trib.rb del-node ip:port '<node-id>'
 	
-$redis-trib.rb del-node 127.0.0.1:7103 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-```
+    $redis-trib.rb del-node 127.0.0.1:7103 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    ```
