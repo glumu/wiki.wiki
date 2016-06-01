@@ -33,7 +33,6 @@ Node C包含桶的编号可以为: 11001 到 16384.
 
 ### 安装高版本ruby (yum安装的版本过低)
 卸载老版本:
-
 >
     $yum erase ruby ruby-libs ruby-mode ruby-rdoc ruby-irb ruby-ri ruby-docs  
     $wget http://cache.ruby-lang.org/pub/ruby/2.1/ruby-2.1.1.tar.gz  
@@ -43,6 +42,20 @@ Node C包含桶的编号可以为: 11001 到 16384.
     $gem sources -r https://rubygems.org/
     $gem sources -a https://ruby.taobao.org/
     $gem sources –l
+
+### 安装rubygems
+>
+    $wget http://production.cf.rubygems.org/rubygems/rubygems-2.2.2.tgz
+    $ruby setup.rb
+
+### 安装redis
+>
+    $wget http://download.redis.io/releases/redis-3.2.0.tar.gz
+    $make MALLOC=libc
+    $cd src
+    $cp redis-server /usr/sbin/
+    $cp redis-cli /usr/sbin/
+    $cp redis-trib.rb /usr/sbin/
 
 
 
