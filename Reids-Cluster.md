@@ -227,6 +227,7 @@ $redis-trib.rb check 127.0.0.1:7000
 
 ```
 $redis-trib.rb add-node 127.0.0.1:7006
+```
 
 _node:新节点没有包含任何数据， 因为它没有包含任何slot。新加入的加点是一个主节点， 当集群需要将某个从节点升级为新的主节点时， 这个新节点不会被选中_
 
@@ -241,12 +242,15 @@ $redis-trib.rb reshard 127.0.0.1:7006
 
 redis-cli连接上新节点shell，输入命令：cluster replicate 对应master的mode-id
 
-_cluster replicate 2b9ebcbd627ff0fd7a7bbcc5332fb09e72788835_
+```
+>cluster replicate 2b9ebcbd627ff0fd7a7bbcc5332fb09e72788835
+```
+
 
 4. 删除slave节点
 
 ```
 $redis-trib.rb del-node ip:port '<node-id>'
 	
-$redis-trib.rb del-node 127.0.0.1:7103 ‘xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx’
+$redis-trib.rb del-node 127.0.0.1:7103 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
