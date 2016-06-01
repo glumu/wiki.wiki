@@ -40,4 +40,9 @@ Node C包含桶的编号可以为: 11001 到 16384.
     $tar -zxvf ...  
     $./configure  
     $make && make install
+    $gem sources -r https://rubygems.org/
+    $gem sources -a https://ruby.taobao.org/
+    $gem sources –l
+
+
 
