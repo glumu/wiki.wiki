@@ -1,3 +1,3 @@
-[[Git+Gollum抢建个人Wiki|Git-Gollum]]
+* [[Git+Gollum抢建个人Wiki|Git-Gollum]]
 
-[[架构篇|Architect]]
+* [[架构篇|Architect]]
