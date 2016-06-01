@@ -28,12 +28,12 @@ Node C包含桶的编号可以为: 11001 到 16384.
 ## 安装配置
 
 ### 安装编译环境
-> 
+ 
     $yum install gcc gcc-c++ gcc-g77 flex bison autoconf automake bzip2-devel zlib-devel ncurses-devel libjpeg-devel libpng-devel libtiff-devel freetype-devel pam-devel openssl-devel libxml2-devel gettext-devel pcre-devel tcl -y
 
 ### 安装高版本ruby (yum安装的版本过低)
 卸载老版本:
->
+
     $yum erase ruby ruby-libs ruby-mode ruby-rdoc ruby-irb ruby-ri ruby-docs  
     $wget http://cache.ruby-lang.org/pub/ruby/2.1/ruby-2.1.1.tar.gz  
     $tar -zxvf ...  
@@ -44,12 +44,12 @@ Node C包含桶的编号可以为: 11001 到 16384.
     $gem sources –l
 
 ### 安装rubygems
->
+
     $wget http://production.cf.rubygems.org/rubygems/rubygems-2.2.2.tgz
     $ruby setup.rb
 
 ### 安装redis
->
+
     $wget http://download.redis.io/releases/redis-3.2.0.tar.gz
     $make MALLOC=libc
     $cd src
@@ -61,7 +61,7 @@ utils目录下有命令脚本的样例参考。
 
 ### 配置
 * 创建用户和目录
->
+
     $adduser -M -U redis
     $mkdir /var/lib/redis
     $mkdir /etc/redis
@@ -69,7 +69,7 @@ utils目录下有命令脚本的样例参考。
     $chown redis:redis /etc/redis
 
 * 修改系统配置
->
+
     $echo 1 > /proc/sys/vm/overcommit_memory
     $vi /etc/sysctl.conf
     添加vm.overcommit_memory=1
@@ -80,3 +80,22 @@ utils目录下有命令脚本的样例参考。
     $vi /etc/rc.local
     添加echo never > /sys/kernel/mm/transparent_hugepage/enabled
 
+    编辑redis配置文件7000~7005
+    $vi /etc/redis/7000.conf
+
+>
+    $bind 127.0.0.1
+    $port 7000
+    $pidfile /var/run/redis/7000.pid
+    $loglevel notice
+    $logfile /var/log/redis/7000.log
+    $daemonize yes
+    $dir /var/lib/redis/7000
+>
+    $cluster-enabled yes
+    $cluster-config-file nodes.conf
+    $cluster-node-timeout 5000
+    $appendonly yes
+    $appendfsync everysec
+>
+    $repl-disable-tcp-nodelay yes
