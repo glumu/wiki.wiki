@@ -1,1 +1,1 @@
-Welcome to the Glen wiki!
+[[Git+Gollum抢建个人Wiki|Git-Gollum]]
